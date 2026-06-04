@@ -1,0 +1,45 @@
+<div class="container">
+  <div class="card shadow">
+    <div class="card-header">
+      <h2>🎓 Panel de Gestión de Estudiantes y Cursos</h2>
+      <p class="subtitle">Microservicios Integrados - Arquitectura Distribuida</p>
+    </div>
+    
+    <div class="card-body">
+      <table *ngIf="students.length > 0" class="custom-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre Completo</th>
+            <th>Correo Electrónico</th>
+            <th>Estado</th>
+            <th>Acciones</th> </tr>
+        </thead>
+       <tbody>
+  <tr *ngFor="let student of students">
+    <td><strong>{{ student.studentName }} {{ student.studentLastName }}</strong></td> 
+    <td>{{ student.studentEmail }}</td>
+    <td><span class="badge active">Activo</span></td>
+    <td>
+      <button class="btn-course" (click)="viewCourse(student)">
+        🔍 Ver Curso
+      </button>
+    </td>
+  </tr>
+</tbody>
+      </table>
+    </div>
+  </div>
+
+  <div *ngIf="selectedCourse" class="course-detail-card shadow">
+    <div class="detail-header">
+      <h3>📚 Información del Curso Relacionado</h3>
+      <button class="btn-close" (click)="closeModal()">×</button>
+    </div>
+   <div class="detail-body">
+  <p><strong>ID del Curso en BD:</strong> {{ selectedCourse.id }}</p>
+  <p><strong>Nombre del Curso:</strong> {{ selectedCourse.name }}</p>
+      <p><strong>Modalidad:</strong> {{ selectedCourse.modality }}</p>
+    </div>
+  </div>
+</div>
